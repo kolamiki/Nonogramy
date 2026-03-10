@@ -1,0 +1,50 @@
+.nonogram-grid {
+    display: grid;
+    gap: 2px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    padding: 2px;
+}
+
+.nonogram-grid-cell {
+    width: 36px;
+    height: 36px;
+    border-radius: 3px;
+    background-color: var(--cell-empty);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    cursor: pointer;
+    transition: background-color 0.12s ease, transform 0.1s ease, box-shadow 0.15s ease;
+    user-select: none;
+}
+
+.nonogram-grid-cell:hover {
+    background-color: var(--cell-empty-hover);
+    transform: scale(1.06);
+    border-color: var(--accent);
+    box-shadow: 0 0 8px var(--accent-dim);
+}
+
+.nonogram-grid-cell.filled {
+    background-color: var(--cell-filled);
+    border-color: var(--accent-bright);
+    box-shadow: 0 0 10px var(--cell-filled-shadow);
+    transform: scale(1.0);
+}
+
+.nonogram-grid-cell.filled:hover {
+    background-color: #d8b4fe;
+    transform: scale(1.06);
+}
+
+/* 5-cell group lines */
+.nonogram-grid-cell[data-col-index]:not([data-col-index="0"])[data-group-col] {
+    border-left: 2px solid rgba(139, 92, 246, 0.3);
+}
+
+/* Export mode: hide solution – all cells appear empty */
+.hide-solution .nonogram-grid-cell.filled {
+    background-color: var(--cell-empty) !important;
+    border-color: rgba(255, 255, 255, 0.06) !important;
+    box-shadow: none !important;
+}
