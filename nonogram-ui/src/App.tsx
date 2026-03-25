@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Grid3x3, RotateCcw, Sun, Moon } from 'lucide-react'
+import { Grid3x3, RotateCcw, Sun, Moon, Wand2 } from 'lucide-react'
 
 import NonogramGrid from './components/NonogramGrid/NonogramGrid'
 import MarkedFieldsCounder from './components/MarkedFieldsCounter/MarkedFieldsCounder'
@@ -47,6 +47,10 @@ function App() {
   }, [rows, cols]);
 
   const handleReset = () => setGrid(makeGrid(rows, cols));
+
+  const handleInvert = () => {
+    setGrid(prev => prev.map(row => row.map(cell => cell === 1 ? 0 : 1)));
+  };
 
   const handleColsChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const v = Math.max(1, Math.min(30, Number(e.target.value)));
@@ -128,9 +132,14 @@ function App() {
             onChange={handleRowsChange}
           />
         </div>
-        <button className="btn-reset" onClick={handleReset}>
-          <RotateCcw size={14} /> Resetuj
-        </button>
+        <div style={{ marginLeft: 'auto', display: 'flex', gap: '8px' }}>
+          <button className="btn-reset" onClick={handleInvert} style={{ margin: 0 }}>
+            <Wand2 size={14} /> Negatyw
+          </button>
+          <button className="btn-reset" onClick={handleReset} style={{ margin: 0 }}>
+            <RotateCcw size={14} /> Resetuj
+          </button>
+        </div>
       </div>
 
       {/* Board – wrapped in #nonogram-capture for html2canvas */}
